@@ -2,6 +2,18 @@
 
 本文件记录「麦麦饭卡」插件的版本变更。`_manifest.json` 的 `changelog` 字段指向本文件。
 
+## [1.6.2] - 2026-12-23
+
+### 变更
+
+- **适配 MaiBot 1.5.x**：`_manifest.json` 的 `host_application.max_version` 提升至 `1.5.99`，
+  插件在 MaiBot 1.5.x 下不再以兼容模式加载；宿主最低版本仍为 `1.3.0`，SDK 范围不变。
+- 已核对 1.5.0 仍注册本插件声明的全部能力（`send.text` / `send.image`、`chat.*`、`config.get`、
+  `llm.generate`、`render.html2png`），`webui.json` 协议 v2 的节点类型、查询与操作绑定仍被接受；
+  `maibot-plugin-sdk` 2.24.0 相对 2.16.0 未改动 `@API` / `@Command` / `@Tool(description=...)` 用法，
+  配置模型、默认配置生成与配置页标签分组用的 `get_webui_config_schema` 钩子也未变，无需改动插件代码。
+- 插件版本与 `config_version` 同步为 `1.6.2`；配置结构与行为未变。
+
 ## [1.6.1] - 2026-11-15
 
 ### 变更
